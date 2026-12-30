@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { BranchMapPanel } from "@/app/(public)/cooperativas/[slug]/BranchMapPanel";
+import { LinkifiedText } from "@/components/LinkifiedText";
 import { isMissingCooperativeBranchStorage } from "@/lib/cooperative-branches";
 import { db } from "@/lib/db";
 import { cooperativeTypeLabels } from "@/lib/cooperative-taxonomy";
@@ -322,8 +323,8 @@ export default async function CooperativaDetailPage({ params }: Props) {
                           {branch.label.trim()}
                         </p>
                       ) : null}
-                      <p className="whitespace-pre-line leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                        {branch.address}
+                      <p className="whitespace-pre-line break-words leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                        <LinkifiedText value={branch.address} />
                       </p>
                     </div>
                   </li>
@@ -512,45 +513,6 @@ function ContactValue({ type, value }: { type: string; value: string }) {
     default:
       return <span className={baseClass} style={style}>{value}</span>;
   }
-}
-
-const SERVICE_URL_PATTERN =
-  /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}(?:[/?#][^\s<>"']*)?)/gi;
-
-function LinkifiedText({ value }: { value: string }) {
-  const parts: React.ReactNode[] = [];
-  let cursor = 0;
-
-  for (const match of value.matchAll(SERVICE_URL_PATTERN)) {
-    const start = match.index ?? 0;
-    const matchedUrl = match[0];
-    const urlText = matchedUrl.replace(/[.,!?;:)\]}]+$/g, "");
-    if (!urlText) {
-      continue;
-    }
-
-    const href = normalizeExternalUrl(urlText);
-    if (!href) {
-      continue;
-    }
-
-    parts.push(value.slice(cursor, start));
-    parts.push(
-      <a
-        className="break-all text-[var(--azul-compromiso)] underline"
-        href={href}
-        key={`${start}-${urlText}`}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        {urlText}
-      </a>,
-    );
-    cursor = start + urlText.length;
-  }
-
-  parts.push(value.slice(cursor));
-  return <>{parts}</>;
 }
 
 function getSocialHoverClass(platform: string): string {

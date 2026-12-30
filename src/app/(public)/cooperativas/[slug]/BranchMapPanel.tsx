@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { LinkifiedText } from "@/components/LinkifiedText";
 
 type BranchMapPanelProps = {
   cooperativeName: string;
@@ -81,7 +82,7 @@ export function BranchMapPanel({ cooperativeName, branches }: BranchMapPanelProp
           {activeBranch.municipality.name}
         </p>
         <p className="mt-2 text-sm leading-relaxed whitespace-pre-line" style={{ color: "var(--text-secondary)" }}>
-          {activeBranch.address}
+          <LinkifiedText value={activeBranch.address} />
         </p>
       </div>
     </section>
