@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalDocumentPage, LegalSection } from "@/components/LegalDocumentPage";
 
-export const metadata: Metadata = {
+import { buildShareMetadata } from "@/lib/social-metadata";
+
+export const metadata: Metadata = buildShareMetadata({
   title: "Términos",
   description: "Terms and Conditions of Use for FIDECOOP and its sites and programs.",
-};
+  path: "/terminos",
+});
 
 export default function TermsPage() {
   return (

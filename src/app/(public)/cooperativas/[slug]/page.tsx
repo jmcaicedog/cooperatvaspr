@@ -8,6 +8,7 @@ import { db } from "@/lib/db";
 import { cooperativeTypeLabels } from "@/lib/cooperative-taxonomy";
 import { normalizeExternalUrl } from "@/lib/external-url";
 import { sanitizeBasicHtml } from "@/lib/validators/rich-text";
+import { buildShareMetadata } from "@/lib/social-metadata";
 import { socialPlatformLabels } from "@/lib/social-links";
 import type { Metadata } from "next";
 
@@ -19,13 +20,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const coop = await db.cooperative.findUnique({
     where: { slug },
-    select: { name: true, slogan: true, municipality: { select: { name: true } } },
+    select: {
+      name: true,
+      slogan: true,
+      logoUrl: true,
+      municipality: { select: { name: true } },
+    },
   });
   if (!coop) return { title: "No encontrado" };
-  return {
+  return buildShareMetadata({
     title: coop.name,
     description: coop.slogan ?? `Cooperativa en ${coop.municipality.name}, Puerto Rico.`,
-  };
+    path: `/cooperativas/${slug}`,
+    image: coop.logoUrl,
+  });
 }
 
 export default async function CooperativaDetailPage({ params }: Props) {

@@ -4,10 +4,13 @@ import { PublicEventsCalendar } from "@/components/PublicEventsCalendar";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+import { buildShareMetadata } from "@/lib/social-metadata";
+
+export const metadata = buildShareMetadata({
   title: "Eventos cooperativos",
   description: "Calendario de actividades, encuentros y eventos del ecosistema cooperativo.",
-};
+  path: "/eventos",
+});
 
 export default async function EventosPage() {
   const events = await db.event.findMany({

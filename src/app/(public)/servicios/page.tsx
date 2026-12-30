@@ -1,11 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { buildShareMetadata } from "@/lib/social-metadata";
+
+export const metadata: Metadata = buildShareMetadata({
   title: "Servicios",
   description:
     "Conoce los servicios que ofrece el ecosistema cooperativo de Puerto Rico.",
-};
+  path: "/servicios",
+});
 
 export default function ServiciosPage() {
   return (

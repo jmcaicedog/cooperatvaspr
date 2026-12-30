@@ -5,10 +5,13 @@ import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
+import { buildShareMetadata } from "@/lib/social-metadata";
+
+export const metadata = buildShareMetadata({
   title: "Blog cooperativo",
   description: "Articulos, noticias y analisis sobre cooperativas en Puerto Rico.",
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const now = new Date();

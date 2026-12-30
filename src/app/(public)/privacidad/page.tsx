@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { LegalDocumentPage, LegalSection } from "@/components/LegalDocumentPage";
 
-export const metadata: Metadata = {
+import { buildShareMetadata } from "@/lib/social-metadata";
+
+export const metadata: Metadata = buildShareMetadata({
   title: "Privacidad",
   description: "Privacy Policy for FIDECOOP and its sites and programs.",
-};
+  path: "/privacidad",
+});
 
 export default function PrivacyPolicyPage() {
   return (

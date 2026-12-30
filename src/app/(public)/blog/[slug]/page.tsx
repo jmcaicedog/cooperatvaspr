@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PostStatus } from "@prisma/client";
 import { db } from "@/lib/db";
+import { buildShareMetadata } from "@/lib/social-metadata";
 
 type BlogDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -15,17 +16,19 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   const { slug } = await params;
   const post = await db.blogPost.findUnique({
     where: { slug },
-    select: { title: true, excerpt: true, status: true },
+    select: { title: true, excerpt: true, status: true, coverImageUrl: true },
   });
 
   if (!post || post.status !== PostStatus.PUBLISHED) {
     return { title: "Articulo no encontrado" };
   }
 
-  return {
+  return buildShareMetadata({
     title: post.title,
     description: post.excerpt || "Articulo del blog cooperativo",
-  };
+    path: `/blog/${slug}`,
+    image: post.coverImageUrl,
+  });
 }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {

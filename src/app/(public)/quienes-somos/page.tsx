@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+import { buildShareMetadata } from "@/lib/social-metadata";
+
+export const metadata: Metadata = buildShareMetadata({
   title: "Quiénes somos",
   description:
     "Conoce qué es una cooperativa y qué propone el cooperativismo, además de la misión del directorio cooperativas.pr.",
-};
+  path: "/quienes-somos",
+});
 
 export default function QuienesSomosPage() {
   return (

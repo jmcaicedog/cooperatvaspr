@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { getPlatformSettings } from "@/lib/platform-settings";
+import { buildShareMetadata } from "@/lib/social-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPlatformSettings();
-  return {
+  return buildShareMetadata({
     title: settings.contactTitle,
     description: settings.contactIntro,
-  };
+    path: "/contacto",
+  });
 }
 
 export default async function ContactoPage() {
